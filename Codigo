@@ -1,0 +1,405 @@
+using System;
+
+class Program
+{
+  
+
+    static string[] producto = new string[20];
+    static int[] precio = new int[20];
+    static int[] cantidadProd = new int[20];
+
+    static int totalProductos = 0;
+    static int vendido = 0;
+
+    static void Main()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+
+            Console.WriteLine("===== MENU PRINCIPAL =====");
+            Console.WriteLine("1. Sistema Inventario");
+            Console.WriteLine("2. Sistema Notas");
+            Console.WriteLine("3. Sistema Produccion");
+            Console.WriteLine("0. Salir");
+
+            Console.Write("\nSeleccione: ");
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1:
+                    Inventario();
+                    break;
+
+                case 2:
+                    Notas();
+                    break;
+
+                case 3:
+                    Produccion();
+                    break;
+            }
+
+        } while (opcion != 0);
+    }
+
+    
+    static void Inventario()
+    {
+        int op;
+
+        do
+        {
+            Console.Clear();
+
+            Console.WriteLine("===== INVENTARIO =====");
+            Console.WriteLine("1. Registrar");
+            Console.WriteLine("2. Vender");
+            Console.WriteLine("3. Mostrar");
+            Console.WriteLine("4. Agotados");
+            Console.WriteLine("5. Total vendido");
+            Console.WriteLine("0. Volver");
+
+            Console.Write("\nOpcion: ");
+            op = int.Parse(Console.ReadLine());
+
+            switch (op)
+            {
+                case 1:
+
+                    Console.Write("Producto: ");
+                    producto[totalProductos] = Console.ReadLine();
+
+                    Console.Write("Precio: ");
+                    precio[totalProductos] = int.Parse(Console.ReadLine());
+
+                    Console.Write("Cantidad: ");
+                    cantidadProd[totalProductos] = int.Parse(Console.ReadLine());
+
+                    totalProductos++;
+
+                    break;
+
+                case 2:
+
+                    Console.Write("Producto a vender: ");
+                    string p = Console.ReadLine();
+
+                    for (int i = 0; i < totalProductos; i++)
+                    {
+                        if (producto[i] == p)
+                        {
+                            if (cantidadProd[i] > 0)
+                            {
+                                cantidadProd[i]--;
+                                vendido += precio[i];
+                                Console.WriteLine("Venta realizada");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Sin stock");
+                            }
+                        }
+                    }
+
+                    break;
+
+                case 3:
+
+                    for (int i = 0; i < totalProductos; i++)
+                    {
+                        Console.WriteLine(
+                            producto[i] +
+                            " - $" + precio[i] +
+                            " - Cantidad: " +
+                            cantidadProd[i]
+                        );
+                    }
+
+                    break;
+
+                case 4:
+
+                    Console.WriteLine("\nAGOTADOS");
+
+                    for (int i = 0; i < totalProductos; i++)
+                    {
+                        if (cantidadProd[i] == 0)
+                        {
+                            Console.WriteLine(producto[i]);
+                        }
+                    }
+
+                    break;
+
+                case 5:
+
+                    Console.WriteLine("Total vendido: $" + vendido);
+
+                    break;
+            }
+
+            Console.WriteLine("\nPresione una tecla...");
+            Console.ReadKey();
+
+        } while (op != 0);
+    }
+
+    
+
+    static void Notas()
+    {
+        Console.Clear();
+
+        string[] nombres = new string[25];
+        double[] nota1 = new double[25];
+        double[] nota2 = new double[25];
+        double[] nota3 = new double[25];
+        double[] definitiva = new double[25];
+
+        int cantidad;
+        double suma = 0;
+
+        Console.Write("Cantidad de estudiantes: ");
+        cantidad = int.Parse(Console.ReadLine());
+
+        for (int i = 0; i < cantidad; i++)
+        {
+            Console.WriteLine("\nEstudiante " + (i + 1));
+
+            Console.Write("Nombre: ");
+            nombres[i] = Console.ReadLine();
+
+            Console.Write("Nota 1: ");
+            nota1[i] = double.Parse(Console.ReadLine());
+
+            Console.Write("Nota 2: ");
+            nota2[i] = double.Parse(Console.ReadLine());
+
+            Console.Write("Nota 3: ");
+            nota3[i] = double.Parse(Console.ReadLine());
+
+            definitiva[i] =
+                (nota1[i] * 0.30) +
+                (nota2[i] * 0.30) +
+                (nota3[i] * 0.40);
+
+            suma += definitiva[i];
+        }
+
+        double mayor = definitiva[0];
+        double menor = definitiva[0];
+
+        string mejor = nombres[0];
+        string peor = nombres[0];
+
+        Console.WriteLine("\nRESULTADOS");
+
+        for (int i = 0; i < cantidad; i++)
+        {
+            string estado;
+
+            if (definitiva[i] >= 3.5)
+            {
+                estado = "Aprobado";
+            }
+            else if (definitiva[i] >= 2.5)
+            {
+                estado = "Habilita";
+            }
+            else
+            {
+                estado = "Reprueba";
+            }
+
+            Console.WriteLine(
+                nombres[i] +
+                " - " +
+                definitiva[i].ToString("0.0") +
+                " - " +
+                estado
+            );
+
+            if (definitiva[i] > mayor)
+            {
+                mayor = definitiva[i];
+                mejor = nombres[i];
+            }
+
+            if (definitiva[i] < menor)
+            {
+                menor = definitiva[i];
+                peor = nombres[i];
+            }
+        }
+
+        double promedio = suma / cantidad;
+
+        Console.WriteLine("\nPromedio: " + promedio.ToString("0.0"));
+        Console.WriteLine("Mejor: " + mejor);
+        Console.WriteLine("Peor: " + peor);
+
+        Console.WriteLine("\nPresione una tecla...");
+        Console.ReadKey();
+    }
+
+    
+
+    static void Produccion()
+    {
+        string[] codigo = new string[10];
+        string[] nombre = new string[10];
+        int[,] produccion = new int[10, 5];
+
+        int op;
+        int cantidad = 0;
+
+        do
+        {
+            Console.Clear();
+
+            Console.WriteLine("===== PRODUCCION =====");
+            Console.WriteLine("1. Registrar operarios");
+            Console.WriteLine("2. Ingresar produccion");
+            Console.WriteLine("3. Produccion semanal");
+            Console.WriteLine("4. Mejor operario");
+            Console.WriteLine("5. Promedio general");
+            Console.WriteLine("6. Baja produccion");
+            Console.WriteLine("0. Volver");
+
+            Console.Write("\nOpcion: ");
+            op = int.Parse(Console.ReadLine());
+
+            switch (op)
+            {
+                case 1:
+
+                    Console.Write("Cantidad operarios: ");
+                    cantidad = int.Parse(Console.ReadLine());
+
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        Console.Write("Codigo: ");
+                        codigo[i] = Console.ReadLine();
+
+                        Console.Write("Nombre: ");
+                        nombre[i] = Console.ReadLine();
+                    }
+
+                    break;
+
+                case 2:
+
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        Console.WriteLine("\nOperario: " + nombre[i]);
+
+                        for (int j = 0; j < 5; j++)
+                        {
+                            do
+                            {
+                                Console.Write("Dia " + (j + 1) + ": ");
+                                produccion[i, j] = int.Parse(Console.ReadLine());
+
+                                if (produccion[i, j] < 0)
+                                {
+                                    Console.WriteLine("No negativos");
+                                }
+
+                            } while (produccion[i, j] < 0);
+                        }
+                    }
+
+                    break;
+
+                case 3:
+
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        int suma = 0;
+
+                        for (int j = 0; j < 5; j++)
+                        {
+                            suma += produccion[i, j];
+                        }
+
+                        Console.WriteLine(nombre[i] + ": " + suma);
+                    }
+
+                    break;
+
+                case 4:
+
+                    int mayor = 0;
+                    string mejor = "";
+
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        int suma = 0;
+
+                        for (int j = 0; j < 5; j++)
+                        {
+                            suma += produccion[i, j];
+                        }
+
+                        if (suma > mayor)
+                        {
+                            mayor = suma;
+                            mejor = nombre[i];
+                        }
+                    }
+
+                    Console.WriteLine("Mejor operario: " + mejor);
+                    Console.WriteLine("Produccion: " + mayor);
+
+                    break;
+
+                case 5:
+
+                    int total = 0;
+
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        for (int j = 0; j < 5; j++)
+                        {
+                            total += produccion[i, j];
+                        }
+                    }
+
+                    double promedio = (double)total / (cantidad * 5);
+
+                    Console.WriteLine("Promedio: " + promedio);
+
+                    break;
+
+                case 6:
+
+                    Console.WriteLine("\nBAJA PRODUCCION");
+
+                    for (int i = 0; i < cantidad; i++)
+                    {
+                        for (int j = 0; j < 5; j++)
+                        {
+                            if (produccion[i, j] < 20)
+                            {
+                                Console.WriteLine(
+                                    nombre[i] +
+                                    " Dia " + (j + 1) +
+                                    ": " + produccion[i, j]
+                                );
+                            }
+                        }
+                    }
+
+                    break;
+            }
+
+            Console.WriteLine("\nPresione una tecla...");
+            Console.ReadKey();
+
+        } while (op != 0);
+    }
+}
